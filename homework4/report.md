@@ -813,7 +813,7 @@ int main() {
 	return 0;
 }
 ```
-###效能分析
+### 效能分析
 1. 節點配置與回收(GetNode、RetNode、Clear)
   
    時間複雜度:O(1)and O(P+T):GetNode和RetNode單次配置回收時間O(1)，Clear，P為標頭數量T為非零數量逐列走訪所以O(P+T)。
