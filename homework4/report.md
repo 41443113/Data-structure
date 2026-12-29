@@ -67,8 +67,6 @@ private:
 	static void RetNode(MatrixNode*& x);
 
 	void Clear();
-	void InitEmpty(int rows, int cols);
-	void InsertNode(int r, int c, int v, MatrixNode** rowHeads, MatrixNode** colHeads, MatrixNode** rowLast, MatrixNode** colLast);
 }; 
 MatrixNode* Matrix::av = nullptr;
 MatrixNode* Matrix::GetNode(bool head, Triple t) {
@@ -826,7 +824,7 @@ int main() {
 
    空間複雜度:O(P+T):儲存節點，P個標頭，T個非零。
 
-3. 複製建構子與賦值建構子(Matrix(const Matrix&)、operator=)
+3. 複製建構子與賦值建運算子(Matrix(const Matrix&)、operator=)
 
    時間複雜度:O(P+T): 需要呼叫Clear回收舊資料。
 
@@ -834,15 +832,15 @@ int main() {
 
 4. 加減法(operator+、operator-)
 
-  時間複雜度:O(P+A+B): P個標頭、A陣列的非零項與B陣列的非零項合併，零值不建立節點。
+  時間複雜度:O(P+A+B): P個標頭、A矩陣的非零項與B矩陣的非零項合併，零值不建立節點。
 
   空間複雜度:O(P+A+B): 最壞有P標頭+A的非零項+B的非零項，AB位置不重複。
 
 5. 乘法(operator*)
 
-   時間複雜度:O(P + Pb + rosa * colb * (Ta + Tb)):以O(P+Pb)建立標頭與欄索引，再於rowa*colb個位置上以雙指標走訪對應的列right環與欄down環計算內積，最後以O(T+P)建立節點並閉合環狀串列。
+   時間複雜度:O(P + Pb + row_A * col_B * (Ta + Tb)):以O(P+Pb)建立標頭與欄索引，再於row_A*col_B個位置上以雙指標走訪對應的列right環與欄down環計算內積，最後以O(T+P)建立節點並閉合環狀串列。
 
-   空間複雜度O(P+T+max(rowsb,colsb): P個標頭，T個非零，max(rowsb,colsb)B矩陣的標頭索引陣列。
+   空間複雜度O(P+T+max(rowsb,colsb)): P個標頭，T個非零，max(rowsb,colsb)B矩陣的標頭索引陣列。
 
 6. 轉置(Transpose())
 
@@ -892,6 +890,7 @@ A ^ T:2 2 2
 1 1 3
 ```
 ## 申論及開發報告
+
 ### 實作與除錯
   靜態成員問題:類別內外operator=的const宣告需要一致，且MatrixNode* Matrix::av = nullptr;需在類別外定義。
 
