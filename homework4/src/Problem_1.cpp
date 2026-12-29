@@ -51,8 +51,6 @@ private:
 	static void RetNode(MatrixNode*& x);
 
 	void Clear();
-	void InitEmpty(int rows, int cols);
-	void InsertNode(int r, int c, int v, MatrixNode** rowHeads, MatrixNode** colHeads, MatrixNode** rowLast, MatrixNode** colLast);
 }; 
 MatrixNode* Matrix::av = nullptr;
 MatrixNode* Matrix::GetNode(bool head, Triple t) {
@@ -235,7 +233,7 @@ istream& operator>>(istream& is, Matrix& m) {
 	if (!(is >> rows >> cols >> terms)) {
 		return is;
 	}
-	m.Clear();//¥ı²MªÅÂÂ¸ê®Æ
+	m.Clear();//å…ˆæ¸…ç©ºèˆŠè³‡æ–™
 	int p;
 	if (rows > cols)p = rows;
 	else p = cols;
@@ -267,7 +265,7 @@ istream& operator>>(istream& is, Matrix& m) {
 	}
 
 	string line;
-	getline(is, line);//¦Y±¼´«¦æ
+	getline(is, line);//åƒæ‰æ›è¡Œ
 
 	int validTerms = 0;
 	for (int i = 0; i < terms; ++i) {
@@ -780,15 +778,15 @@ void Matrix::Clear() {
 }
 int main() {
 	Matrix A, B;
-	cout << "¿é¤J¯x°}A:";
+	cout << "è¼¸å…¥çŸ©é™£A:";
 	cin >> A;
-	cout << "¿é¤J¯x°}B:";
+	cout << "è¼¸å…¥çŸ©é™£B:";
 	cin >> B;
 	Matrix C = A + B;
 	Matrix D = A - B;
 	Matrix E = A * B;
 	Matrix AT = A.Transpose();
-	cout << "\n====µ²ªG====\n";
+	cout << "\n====çµæœ====\n";
 	cout << "A + B:" << C;
 	cout << "A - B:" << D;
 	cout << "A * B:" << E;
